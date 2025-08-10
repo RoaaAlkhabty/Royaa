@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مول رؤيا — الموقع الرسمي</title>
+
+  <!-- Bootstrap RTL CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <!-- Google Fonts (Cairo) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#0b2545; /* كحلي */
+      --accent:#c9a44a;  /* ذهبي */
+      --muted:#f5f6f8;
+      --text:#222;
+      --card-bg:#ffffff;
+    }
+    [data-theme='dark']{
+      --primary:#0f1724;
+      --accent:#d4af37;
+      --muted:#0b1220;
+      --text:#9cce8a;
+      --card-bg:#0b1220;
+    }
+
+    html,body{
+      height:100%;
+      font-family:'Cairo',sans-serif;
+      background:var(--muted);
+      color:var(--text);
+      scroll-behavior: smooth;
+    } 
+    .navbar{
+      background:linear-gradient(90deg,var(--primary),rgba(11,37,69,0.85));
+    }
+    .navbar .nav-link{
+      color:#fff !important;
+      transition: color 0.3s ease;
+    }
+    .navbar .nav-link:hover {
+      color: var(--accent) !important;
+    }
+    .logo-mark{
+      font-weight:700;
+      color:var(--accent);
+      font-size:1.4rem;
+      user-select:none;
+    }
+    .hero{
+      background-image:url('https://images.unsplash.com/photo-1556745753-b2904692b3cd?auto=format&fit=crop&w=1600&q=80.jpg');
+      background-size:cover;
+      background-position:center;
+      padding:6rem 0;
+      color:#fff;
+      position: relative;
+    }
+    .overlay{
+      background:rgba(0,0,0,0.35);
+      padding:4rem;
+      border-radius: 1rem;
+    }
+    .card-shop{
+      background:var(--card-bg);
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(11,37,69,0.07);
+      transition: transform 0.3s ease;
+    }
+    .card-shop:hover{
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(11,37,69,0.15);
+    }
+    .footer{
+      background:var(--primary);
+      color:#fff;
+      padding:2rem 0;
+      user-select:none;
+    }
+
+    /* Dark mode tweaks */
+    [data-theme='dark'] .navbar{
+      background:linear-gradient(90deg,var(--primary),rgba(15,23,36,0.85));
+    }
+    [data-theme='dark'] .hero{
+      opacity:0.95;
+    }
+    [data-theme='dark'] .card-shop:hover{
+      box-shadow: 0 12px 24px rgba(212,175,55,0.3);
+    }
+
+    /* Toggle */
+    .theme-toggle{
+      cursor:pointer;
+      user-select:none;
+      border: 1.5px solid var(--accent);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .theme-toggle:hover{
+      background-color: var(--accent);
+      color:#fff;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width:767px){
+      .hero{
+        padding:3rem 0;
+      }
+      .overlay{
+        padding: 2rem;
+      }
+    }
+
+    /* Simple map container */
+    .map-wrap iframe{
+      width:100%;
+      height:300px;
+      border:0;
+      border-radius:8px;
+    }
+
+    /* Offers list */
+    .offer-card{
+      border-left:4px solid var(--accent);
+      padding:1rem;
+      background:var(--card-bg);
+      border-radius:8px;
+      transition: box-shadow 0.3s ease;
+    }
+    .offer-card:hover{
+      box-shadow: 0 4px 15px rgba(201,164,74,0.4);
+    }
+  </style>
+</head>
+<body data-theme="light">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg py-3">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+      <div class="logo-mark">ر</div>
+      <div class="text-white ms-2 fs-5 fw-bold">مول رؤيا</div>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#about">عن المول</a></li>
+        <li class="nav-item"><a class="nav-link" href="#shops">المتاجر</a></li>
+        <li class="nav-item"><a class="nav-link" href="#offers">العروض</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">تواصل</a></li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2">
+        <button id="themeBtn" class="btn btn-sm btn-outline-light theme-toggle" aria-pressed="false" aria-label="تبديل وضع اللون">وضع الليل</button>
+        <a class="btn btn-sm" href="#contact" style="background:var(--accent);color:#fff">حجز/اتصال</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero" role="banner" aria-label="صورة ترحيبية بمول رؤيا">
+  <div class="container">
+    <div class="overlay" data-aos="fade-up">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <h1 class="display-6" tabindex="0">مرحبًا بكم في <span style="color:var(--accent)">مول رؤيا</span></h1>
+          <p class="lead" tabindex="0">المكان الأفضل للتسوق، الاسترخاء والترفيه. اكتشف متاجرنا المتنوعة، عروضنا الحصرية، وفعالياتنا العائلية.</p>
+          <div class="mt-3">
+            <a href="#shops" class="btn btn-light btn-lg me-2" role="button">تصفح المتاجر</a>
+            <a href="#offers" class="btn btn-outline-light btn-lg" role="button">العروض الحالية</a>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center">
+          <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=80.jpg" alt="صورة لمول تجاري" class="img-fluid rounded-3 shadow-sm" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-5" aria-labelledby="about-title">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-6" data-aos="fade-right">
+        <h2 id="about-title">عن مول رؤيا</h2>
+        <p>مول رؤيا هو وجهتك المتكاملة للتسوق والترفيه. يمتد على مساحة واسعة ويضم أكثر من 200 متجرًا في مجالات متعددة: أزياء، مطاعم، ترفيه، خدمات وسينما. نؤمن بتقديم تجربة مميزة للعائلة والزوار.</p>
+        <ul>
+          <li>ساعات العمل: من 9 صباحًا حتى 11 مساءً</li>
+          <li>مواقف سيارات واسعة ومؤمنة</li>
+          <li>فعاليات شهرية وعروض موسمية</li>
+        </ul>
+      </div>
+      <div class="col-md-6" data-aos="fade-left">
+        <div class="card card-shop p-3" role="region" aria-label="خدمات مول رؤيا">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=1200&q=80.jpg" class="img-fluid rounded-3 mb-3" alt="منطقة جلوس في المول">
+          <div class="small">خدماتنا</div>
+          <h5 class="mb-0">مناطق جلوس، واي فاي مجاني، ركن العائلات، صالات ألعاب للأطفال</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOPS -->
+<section id="shops" class="py-5 bg-light" aria-labelledby="shops-title">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 id="shops-title">المتاجر</h2>
+      <div>
+        <label for="shopFilter" class="form-label visually-hidden">تصفية المتاجر حسب الفئة</label>
+        <select id="shopFilter" class="form-select form-select-sm" aria-controls="shopsList">
+          <option value="all">كل الفئات</option>
+          <option value="fashion">أزياء</option>
+          <option value="food">مقاهي ومطاعم</option>
+          <option value="entertainment">ترفيه</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row g-3" id="shopsList">
+      <!-- Sample shops -->
+      <div class="col-md-4" data-category="fashion" data-aos="fade-up">
+        <div class="card card-shop p-3 h-100">
+          <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80.jpg" class="card-img-top rounded-3" alt="Zara متجر">
+          <div class="card-body">
+            <h5 class="card-title">Zara</h5>
+            <p class="card-text small">ملابس وأزياء - الدور الأول - محل رقم 12</p>
+            <a href="#" class="btn btn-sm btn-outline-primary" role="button">عرض المتجر</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-category="fashion" data-aos="fade-up" data-aos-delay="50">
+        <div class="card card-shop p-3 h-100">
+          <img src="/ازيا.jpg" class="card-img-top rounded-3" alt="H&M متجر">
+          <div class="card-body">
+            <h5 class="card-title">H&amp;M</h5>
+            <p class="card-text small">أزياء بأسعار مناسبة - الدور الثاني - محل رقم 34</p>
+            <a href="#" class="btn btn-sm btn-outline-primary" role="button">عرض المتجر</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-category="food" data-aos="fade-up" data-aos-delay="100">
+        <div class="card card-shop p-3 h-100">
+          <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80.jpg" class="card-img-top rounded-3" alt="Starbucks مقهى">
+          <div class="card-body">
+            <h5 class="card-title">Starbucks</h5>
+            <p class="card-text small">قهوة ومشروبات - الطابق الأرضي - محل A1</p>
+            <a href="#" class="btn btn-sm btn-outline-primary" role="button">عرض المتجر</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-category="entertainment" data-aos="fade-up">
+        <div class="card card-shop p-3 h-100">
+          <img src="/اطفال.jpg" class="card-img-top rounded-3" alt="Kids Zone منطقة أطفال">
+          <div class="card-body">
+            <h5 class="card-title">Kids Zone</h5>
+            <p class="card-text small">ألعاب وترفيه للأطفال - الطابق السفلي</p>
+            <a href="#" class="btn btn-sm btn-outline-primary" role="button">عرض المتجر</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-category="food" data-aos="fade-up" data-aos-delay="50">
+        <div class="card card-shop p-3 h-100">
+          <img src="/مطعم.jpeg" class="card-img-top rounded-3" alt="مطعم">
+          <div class="card-body">
+            <h5 class="card-title">مطعم البيسترو</h5>
+            <p class="card-text small">وجبات سريعة ومطاعم شهية - الدور الأول</p>
+            <a href="#" class="btn btn-sm btn-outline-primary" role="button">عرض المتجر</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-category="fashion" data-aos="fade-up" data-aos-delay="100">
+        <div class="card card-shop p-3 h-100">
+          <img src="https://images.unsplash.com/photo-1514996937319-344454492b37?auto=format&fit=crop&w=800&q=80.jpg" class="card-img-top rounded-3" alt="بوتيك الأحلام">
+          <div class="card-body">
+            <h5 class="card-title">بوتيك الأحلام</h5>
+            <p class="card-text small">تصاميم محلية - الطابق الثاني - محل 58</p>
+            <a href="#" class="btn btn-sm btn-outline-primary" role="button">عرض المتجر</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS & EVENTS -->
+<section id="offers" class="py-5" aria-labelledby="offers-title">
+  <div class="container">
+    <h2 id="offers-title" class="mb-4">العروض والفعاليات</h2>
+    <div class="row g-3">
+      <div class="col-md-6" data-aos="fade-up">
+        <div class="offer-card" tabindex="0">
+          <h5>عرض الصيف - خصومات حتى 50%</h5>
+          <p class="small">من 1 يوليو حتى 31 أغسطس - على محلات الأزياء والمستلزمات المنزلية.</p>
+          <small class="text-muted">تحديث: 10 أغسطس 2025</small>
+        </div>
+      </div>
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="50">
+        <div class="offer-card" tabindex="0">
+          <h5>ليالي سينما عائلية</h5>
+          <p class="small">عرض أفلام للأطفال والكبار كل جمعة بمسرح المول.</p>
+          <small class="text-muted">تاريخ الفعالية القادم: 15 أغسطس 2025</small>
+        </div>
+      </div>
+
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="offer-card" tabindex="0">
+          <h5>عروض العودة إلى المدارس</h5>
+          <p class="small">خصومات على أدوات المدرسة والملابس من 20 أغسطس إلى 10 سبتمبر.</p>
+          <small class="text-muted">تحديث: 5 أغسطس 2025</small>
+        </div>
+      </div>
+
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="150">
+        <div class="offer-card" tabindex="0">
+          <h5>مهرجان الطعام الدولي</h5>
+          <p class="small">تذوق أشهى الأطباق العالمية من 5 إلى 12 سبتمبر في ساحة الطعام.</p>
+          <small class="text-muted">تحديث: 1 أغسطس 2025</small>
+        </div>
+      </div>
+
+      <div class="col-md-12 mt-4" data-aos="fade-up" data-aos-delay="200">
+        <a href="#contact" class="btn btn-outline-primary" role="button">سجل لحضور فعالية</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP & CONTACT -->
+<section id="contact" class="py-5 bg-light" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-6" data-aos="fade-right">
+        <h2 id="contact-title">تواصل معنا</h2>
+        <p>للاستفسارات التجارية، التأجير، أو حجز فعاليات تواصل معنا عبر النموذج أدناه أو عبر الهاتف.</p>
+        <ul>
+          <li>الهاتف:00967733333333</li>
+          <li>البريد الإلكتروني: royaa@gmail.com</li>
+          <li>العنوان: شارع الستين، صنعاء،اليمن</li>
+        </ul>
+        <form>
+          <div class="mb-3">
+            <label for="name" class="form-label">الاسم</label>
+            <input type="text" id="name" class="form-control" placeholder="اسمك" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">البريد الإلكتروني</label>
+            <input type="email" id="email" class="form-control" placeholder="example@mail.com" required>
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label">الرسالة</label>
+            <textarea id="message" rows="4" class="form-control" placeholder="اكتب رسالتك هنا" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">إرسال</button>
+        </form>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3876.383507012187!2d-122.41941568461783!3d37.77492977975861!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c57d8a457%3A0x627e53e38ae03e31!2sSan%20Francisco!5e0!3m2!1sar!2s!4v1691660989012!5m2!1sar!2s"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="خريطة موقع مول رؤيا"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer text-center">
+  <div class="container">
+    <small>© 2025 مول رؤيا. جميع الحقوق محفوظة.</small>
+  </div>
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init();
+
+  // Theme toggle button
+  const btn = document.getElementById('themeBtn');
+  btn.addEventListener('click', () => {
+    const body = document.body;
+    if (body.dataset.theme === 'light') {
+      body.dataset.theme = 'dark';
+      btn.textContent = 'وضع النهار';
+      btn.setAttribute('aria-pressed', 'true');
+    } else {
+      body.dataset.theme = 'light';
+      btn.textContent = 'وضع الليل';
+      btn.setAttribute('aria-pressed', 'false');
+    }
+  });
+
+  // Filter shops by category
+  const shopFilter = document.getElementById('shopFilter');
+  const shopsList = document.getElementById('shopsList');
+
+  shopFilter.addEventListener('change', () => {
+    const val = shopFilter.value;
+    const shops = shopsList.querySelectorAll('[data-category]');
+    shops.forEach(shop => {
+      if (val === 'all' || shop.dataset.category === val) {
+        shop.style.display = '';
+      } else {
+        shop.style.display = 'none';
+      }
+    });
+  });
+</script>
+</body>
+</html>
